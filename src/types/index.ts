@@ -25,3 +25,17 @@ export interface Skill {
   category: string;
   items: string[];
 }
+
+export interface SocialLink {
+  platform: string;
+  url: string;
+  icon: string;
+}
+
+export interface PersonalInfo {
+  name: string;
+  role: string;
+  location: string;
+  profileImage: string;
+  socials: SocialLink[];
+}

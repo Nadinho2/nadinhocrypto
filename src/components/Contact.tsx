@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Mail, MessageSquare, Send, MapPin, Linkedin, Twitter, Github } from "lucide-react";
 import Link from "next/link";
+import { personalInfo } from "@/data";
 
 export default function Contact() {
   return (
@@ -44,21 +45,26 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-sm text-foreground/50 uppercase tracking-widest mb-1">Location</div>
-                  <div className="text-xl font-bold">Lagos, Nigeria</div>
+                  <div className="text-xl font-bold">{personalInfo.location}</div>
                 </div>
               </div>
             </div>
 
             <div className="flex items-center gap-4">
-              <Link href="https://github.com" className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-cyan/50 hover:text-cyan transition-all">
-                <Github size={24} />
-              </Link>
-              <Link href="https://twitter.com" className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-cyan/50 hover:text-cyan transition-all">
-                <Twitter size={24} />
-              </Link>
-              <Link href="https://linkedin.com" className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-cyan/50 hover:text-cyan transition-all">
-                <Linkedin size={24} />
-              </Link>
+              {personalInfo.socials.map((social) => {
+                const Icon = social.icon === "Github" ? Github : social.icon === "Twitter" ? Twitter : Linkedin;
+                return (
+                  <a
+                    key={social.platform}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-cyan/50 hover:text-cyan transition-all"
+                  >
+                    <Icon size={24} />
+                  </a>
+                );
+              })}
             </div>
           </motion.div>
 

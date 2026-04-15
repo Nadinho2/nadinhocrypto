@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Github, Twitter, Linkedin } from "lucide-react";
+import { personalInfo } from "@/data";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -14,9 +16,25 @@ export default function Footer() {
             NADINHO<span className="text-cyan">.</span>
           </Link>
           <p className="text-sm text-foreground/40 text-center md:text-left">
-            Full Stack Web3 Developer & Instructor <br />
-            Based in Lagos, Nigeria.
+            {personalInfo.role} <br />
+            Based in {personalInfo.location}.
           </p>
+          <div className="flex items-center gap-4 mt-4">
+            {personalInfo.socials.map((social) => {
+              const Icon = social.icon === "Github" ? Github : social.icon === "Twitter" ? Twitter : Linkedin;
+              return (
+                <a
+                  key={social.platform}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2 rounded-full bg-white/5 border border-white/10 hover:border-cyan/50 hover:text-cyan transition-all"
+                >
+                  <Icon size={18} />
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         <div className="flex items-center gap-8">

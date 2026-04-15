@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { GraduationCap, Briefcase, Users, Code2 } from "lucide-react";
+import { personalInfo } from "@/data";
 
 const stats = [
   { icon: Code2, label: "Full Stack Development", description: "Building complex Web3 and Web2 apps from scratch." },
@@ -29,7 +30,7 @@ export default function About() {
             </h2>
             <div className="space-y-6 text-lg text-foreground/70 leading-relaxed">
               <p>
-                Based in Lagos, Nigeria, I am a passionate Full Stack Web3 Developer and Instructor with a mission to simplify the complexities of blockchain technology.
+                Based in {personalInfo.location}, I am a passionate {personalInfo.role} with a mission to simplify the complexities of blockchain technology.
               </p>
               <p>
                 My journey began with a Bachelor's degree in Information Technology from Modibbo Adama University of Technology Yola. Since then, I've dedicated myself to building minimalist, high-performance decentralized applications that solve real-world problems.

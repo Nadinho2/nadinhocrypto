@@ -1,4 +1,28 @@
-import { Project, Experience, Education, Skill } from "@/types";
+import { Project, Experience, Education, Skill, PersonalInfo } from "@/types";
+
+export const personalInfo: PersonalInfo = {
+  name: "Nadinho",
+  role: "Full Stack Web3 Developer & Instructor",
+  location: "Lagos, Nigeria",
+  profileImage: "https://unavatar.io/twitter/nadinhocrypto", // Using a stable profile image source from X
+  socials: [
+    {
+      platform: "X",
+      url: "https://x.com/nadinhocrypto",
+      icon: "Twitter",
+    },
+    {
+      platform: "GitHub",
+      url: "https://github.com/nadinho2",
+      icon: "Github",
+    },
+    {
+      platform: "LinkedIn",
+      url: "https://linkedin.com/in/amuchiennamdi/",
+      icon: "Linkedin",
+    },
+  ],
+};
 
 export const projects: Project[] = [
   {
@@ -23,21 +47,25 @@ export const projects: Project[] = [
     title: "BTC Yield Vault",
     description: "Gasless Bitcoin DCA (Dollar Cost Averaging) + Auto-Lend application built on Starknet. Optimizing yields for BTC holders with minimal friction.",
     techStack: ["Starknet", "Cairo", "Next.js", "TypeScript", "Argent-X"],
+    liveLink: "https://btc-yield-vault.vercel.app",
   },
   {
     title: "CryptoVault",
     description: "A clean and efficient crypto portfolio tracker. Monitor your assets across multiple chains with real-time price updates and analytics.",
     techStack: ["React", "TypeScript", "CoinGecko API", "Tailwind CSS"],
+    liveLink: "https://crypto-portfolio-website.vercel.app/",
   },
   {
     title: "VibeRisk",
     description: "Risk management and trading journal tool for professional traders. Track your performance and manage risk with advanced metrics.",
     techStack: ["Next.js", "TypeScript", "Chart.js", "PostgreSQL"],
+    liveLink: "https://viberisk-17i6.vercel.app/",
   },
   {
     title: "OddsEdge",
     description: "Advanced odds calculator featuring EV (Expected Value) and parlay calculations to help bettors make data-driven decisions.",
     techStack: ["React", "TypeScript", "Tailwind CSS", "Node.js"],
+    liveLink: "https://oddsedge-zeta.vercel.app/#",
   },
 ];
 
