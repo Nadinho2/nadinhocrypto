@@ -1,11 +1,36 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, MessageSquare, Send, MapPin, Linkedin, Twitter, Github } from "lucide-react";
-import Link from "next/link";
+import { Mail, Send, MapPin, Linkedin, Twitter, Github } from "lucide-react";
 import { personalInfo } from "@/data";
 
 export default function Contact() {
+  const contactEmail = "verifiednadinho@gmail.com";
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const body = [
+      `Name: ${name}`.trim(),
+      `Email: ${email}`.trim(),
+      "",
+      message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const mailto = `mailto:${contactEmail}?subject=${encodeURIComponent(
+      subject || "Portfolio Contact"
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = mailto;
+  };
+
   return (
     <section id="contact" className="py-24 px-6 md:px-12 bg-background relative overflow-hidden">
       {/* Background Orbs */}
@@ -36,7 +61,12 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-sm text-foreground/50 uppercase tracking-widest mb-1">Email</div>
-                  <div className="text-xl font-bold">hello@nadinho.dev</div>
+                  <a
+                    className="text-xl font-bold hover:text-cyan transition-colors"
+                    href={`mailto:${contactEmail}`}
+                  >
+                    {contactEmail}
+                  </a>
                 </div>
               </div>
               <div className="flex items-center gap-6 group">
@@ -75,7 +105,7 @@ export default function Contact() {
             transition={{ duration: 0.6 }}
             className="p-8 md:p-12 rounded-[40px] bg-white/[0.03] border border-white/5 backdrop-blur-sm relative"
           >
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-foreground/50 ml-2">Name</label>
@@ -83,6 +113,9 @@ export default function Contact() {
                     type="text"
                     className="w-full px-6 py-4 rounded-2xl bg-white/[0.05] border border-white/5 focus:border-cyan/50 focus:outline-none transition-all placeholder:text-foreground/20"
                     placeholder="John Doe"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
                   />
                 </div>
                 <div className="space-y-2">
@@ -91,6 +124,9 @@ export default function Contact() {
                     type="email"
                     className="w-full px-6 py-4 rounded-2xl bg-white/[0.05] border border-white/5 focus:border-cyan/50 focus:outline-none transition-all placeholder:text-foreground/20"
                     placeholder="john@example.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
                   />
                 </div>
               </div>
@@ -100,6 +136,8 @@ export default function Contact() {
                   type="text"
                   className="w-full px-6 py-4 rounded-2xl bg-white/[0.05] border border-white/5 focus:border-cyan/50 focus:outline-none transition-all placeholder:text-foreground/20"
                   placeholder="Project Inquiry"
+                  value={subject}
+                  onChange={(e) => setSubject(e.target.value)}
                 />
               </div>
               <div className="space-y-2">
@@ -108,6 +146,9 @@ export default function Contact() {
                   rows={4}
                   className="w-full px-6 py-4 rounded-2xl bg-white/[0.05] border border-white/5 focus:border-cyan/50 focus:outline-none transition-all placeholder:text-foreground/20 resize-none"
                   placeholder="Your message here..."
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  required
                 />
               </div>
               <button

@@ -26,6 +26,13 @@ export const personalInfo: PersonalInfo = {
 
 export const projects: Project[] = [
   {
+    title: "First Sons Web3 Academy",
+    description:
+      "A straight-line Web3 academy for complete beginners, built around Vibe Coding—shipping real projects with AI tools and Discord-first community support.",
+    techStack: ["Web3", "AI Tools", "Discord", "Cohort-Based"],
+    liveLink: "https://www.firstsons.xyz/",
+  },
+  {
     title: "SCALAR Market",
     description: "A minimalist prediction market built on the Arc Testnet. Users can bet on outcomes of future events with a clean, intuitive interface.",
     techStack: ["Next.js", "TypeScript", "Arc Protocol", "Solidity", "Tailwind CSS"],
@@ -36,6 +43,20 @@ export const projects: Project[] = [
     description: "Modern online education platform dedicated to Web3 development. Providing high-quality courses and resources for aspiring blockchain developers.",
     techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     liveLink: "https://www.ultimaspark.com",
+  },
+  {
+    title: "Chibz AI Automation",
+    description:
+      "Portfolio and services site for AI automation workflows, AI agents, and chatbots—highlighting hands-on cohorts teaching n8n, Make, Zapier, and agent building.",
+    techStack: ["AI Automation", "n8n", "Make", "Zapier", "AI Agents"],
+    liveLink: "https://chibz.vercel.app/",
+  },
+  {
+    title: "Octra",
+    description:
+      "Launch and ecosystem landing page for a Fully Homomorphic Encryption (FHE) Layer-1—enabling private smart contracts and encrypted AI computation.",
+    techStack: ["Blockchain", "FHE", "Privacy", "AI Compute"],
+    liveLink: "https://octra-three.vercel.app/",
   },
   {
     title: "Stake on Arc",
@@ -51,8 +72,9 @@ export const projects: Project[] = [
   },
   {
     title: "CryptoVault",
-    description: "A clean and efficient crypto portfolio tracker. Monitor your assets across multiple chains with real-time price updates and analytics.",
-    techStack: ["React", "TypeScript", "CoinGecko API", "Tailwind CSS"],
+    description:
+      "Crypto portfolio companion with live CoinGecko prices, trending coins, wallet portfolio view via injected wallets, and beginner-friendly buying guides tailored for Nigerians.",
+    techStack: ["CoinGecko API", "Injected Wallets", "Guides", "Market Data"],
     liveLink: "https://crypto-portfolio-website.vercel.app/",
   },
   {
@@ -67,6 +89,40 @@ export const projects: Project[] = [
     techStack: ["React", "TypeScript", "Tailwind CSS", "Node.js"],
     liveLink: "https://oddsedge-zeta.vercel.app/#",
   },
+  {
+    title: "Vendora",
+    description:
+      "Minimalist e-commerce aggregator for curated imports and affiliate deals—focused on clean product discovery, filtering, and fast checkout.",
+    techStack: ["E-commerce", "Affiliate Deals", "Search & Filters", "Catalog"],
+    liveLink: "https://vendora-gamma.vercel.app/",
+  },
+  {
+    title: "Boomkas",
+    description:
+      "A 2026 playbook for agentic AI tools—discover, compare, and filter a curated list of tools with pricing and capabilities.",
+    techStack: ["Agentic AI", "Search", "Filters", "Comparisons"],
+    liveLink: "https://boomkas.vercel.app/",
+  },
+  {
+    title: "MikeNazy Merchandize",
+    description:
+      "E-commerce storefront for Nigerian fashion with wholesale and retail pricing, new arrivals, and WhatsApp checkout for fast ordering.",
+    techStack: ["Lovable", "E-commerce", "WhatsApp Checkout"],
+    liveLink: "https://mikenazymerchandize.lovable.app/",
+  },
+  {
+    title: "NaijaSubHub",
+    description:
+      "VTU platform for instant data, airtime, and TV subscriptions—built for 24/7 availability, fast delivery, and competitive pricing.",
+    techStack: ["Lovable", "VTU", "Subscriptions", "Payments"],
+    liveLink: "https://naijasubhub.lovable.app",
+  },
+  {
+    title: "Trading Bot",
+    description:
+      "Rule-based trading bot that automates entries, exits, and risk controls—designed for disciplined execution and repeatable strategies.",
+    techStack: ["Python", "Exchange APIs", "Risk Management"],
+  },
 ];
 
 export const skills: Skill[] = [
@@ -76,11 +132,11 @@ export const skills: Skill[] = [
   },
   {
     category: "Backend & Web3",
-    items: ["Node.js", "Solidity", "Cairo", "Ethers.js", "Starknet.js", "Hardhat", "Foundry"],
+    items: ["Node.js", "Python", "Solidity", "Cairo", "Ethers.js", "Starknet.js", "Hardhat", "Foundry"],
   },
   {
     category: "Protocols & Tools",
-    items: ["Arc Network", "Starknet", "Ethereum", "Git", "Docker", "PostgreSQL"],
+    items: ["Arc Network", "Starknet", "Ethereum", "PostgreSQL", "Git", "Docker", "Lovable", "TraeAI", "Claude Code"],
   },
   {
     category: "Soft Skills",
