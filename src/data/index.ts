@@ -3,7 +3,7 @@ import { Project, Experience, Education, Skill, PersonalInfo } from "@/types";
 export const personalInfo: PersonalInfo = {
   name: "Nadinho",
   role: "Full Stack Web3 Developer & Instructor",
-  location: "Lagos, Nigeria",
+  location: "Nigeria, Remote",
   profileImage: "https://unavatar.io/twitter/nadinhocrypto", // Using a stable profile image source from X
   socials: [
     {

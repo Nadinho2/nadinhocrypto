@@ -15,32 +15,10 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative block lg:hidden w-full max-w-[300px] mx-auto mb-8"
-        >
-          <div className="relative aspect-square">
-            {/* Background decorative elements */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-cyan/20 to-purple/20 rounded-full rotate-6" />
-            
-            {/* Image Container */}
-            <div className="relative z-10 w-full h-full overflow-hidden rounded-full border-2 border-cyan/30">
-              <Image
-                src={personalInfo.profileImage}
-                alt={personalInfo.name}
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
-          </div>
-        </motion.div>
-
-        <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
+          className="order-last lg:order-first"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan/10 border border-cyan/20 text-cyan text-sm font-medium mb-6">
             <span className="relative flex h-2 w-2">
@@ -107,21 +85,20 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative hidden lg:block"
+          className="relative order-first lg:order-last"
         >
-          <div className="relative w-full aspect-square max-w-[500px] ml-auto">
-            {/* Background decorative elements */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-cyan/20 to-purple/20 rounded-3xl rotate-6" />
-            <div className="absolute inset-0 border border-white/10 rounded-3xl -rotate-3 backdrop-blur-sm" />
+          <div className="relative w-full aspect-square max-w-[320px] mx-auto lg:max-w-[500px] lg:ml-auto mb-8 lg:mb-0">
+            <div className="absolute inset-0 bg-gradient-to-tr from-cyan/20 to-purple/20 rounded-full lg:rounded-3xl rotate-6" />
+            <div className="absolute inset-0 border border-white/10 rounded-full lg:rounded-3xl -rotate-3 backdrop-blur-sm" />
             
-            {/* Image Container */}
-            <div className="relative z-10 w-full h-full overflow-hidden rounded-3xl border border-white/10 group">
+            <div className="relative z-10 w-full h-full overflow-hidden rounded-full lg:rounded-3xl border border-white/10 group">
               <Image
                 src={personalInfo.profileImage}
                 alt={personalInfo.name}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                 priority
+                sizes="(min-width: 1024px) 500px, 320px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
                 <div>
@@ -131,8 +108,7 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Floating tech tags */}
-            <div className="absolute -bottom-6 -left-6 z-20 bg-background/80 backdrop-blur-md border border-white/10 p-4 rounded-2xl shadow-2xl animate-bounce-slow">
+            <div className="absolute -bottom-6 -left-6 z-20 bg-background/80 backdrop-blur-md border border-white/10 p-4 rounded-2xl shadow-2xl animate-bounce-slow hidden lg:block">
               <div className="flex gap-3">
                 {["Solidity", "Next.js", "Starknet"].map((tag) => (
                   <span key={tag} className="text-xs font-mono text-cyan bg-cyan/10 px-2 py-1 rounded">

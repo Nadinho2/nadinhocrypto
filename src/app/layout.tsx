@@ -16,8 +16,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Nadinho | Full Stack Web3 Developer & Instructor",
-  description: "Personal portfolio of Nadinho, a Full Stack Web3 Developer and Instructor based in Lagos, Nigeria. Specializing in minimalist, production-ready dApps.",
-  keywords: ["Web3 Developer", "Full Stack Developer", "Blockchain Instructor", "Lagos Developer", "Next.js", "Solidity", "Starknet"],
+  description: "Personal portfolio of Nadinho, a Full Stack Web3 Developer and Instructor based in Nigeria and available remotely. Specializing in minimalist, production-ready dApps.",
+  keywords: ["Web3 Developer", "Full Stack Developer", "Blockchain Instructor", "Nigeria Developer", "Remote", "Next.js", "Solidity", "Starknet"],
 };
 
 export default function RootLayout({
